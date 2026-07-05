@@ -1,0 +1,64 @@
+# ==========================================
+# 1. フロントエンド（React / Vite）用
+# ==========================================
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+
+# Vite / TypeScript
+.vite/
+*.tsbuildinfo
+
+# ESLint
+.eslintcache
+
+# Logs
+frontend/logs
+frontend/*.log
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/pnpm-debug.log*
+frontend/lerna-debug.log*
+
+# ==========================================
+# 2. バックエンド（FastAPI / uv）用
+# ==========================================
+backend/.venv/
+
+# Python bytecode / cache
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# テスト・型チェック・リンター
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# uv
+.uv/
+
+# ==========================================
+# 3. 環境変数（共通）
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# 4. エディタ・OS固有の設定（共通）
+# ==========================================
+.vscode/*
+!.vscode/extensions.json
+.idea
+.cursor/
+**/.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
