@@ -45,7 +45,7 @@ FastAPI が動画フォルダをスキャンし、React が階層付きの一覧
 ### 1. リポジトリのクローン
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/wiz-program/local-video-player.git
 cd local-video-player
 ```
 
