@@ -1,4 +1,5 @@
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
+import { MediaLibrary } from "../components/MediaLibrary";
 import { VideoPlayer } from "../components/VideoPlayer";
 import { buildVideoUrl, getVideoTitle } from "../utils/videoPath";
 
@@ -14,18 +15,12 @@ export function PlayerPage() {
   const title = getVideoTitle(relativePath);
 
   return (
-    <div className="animate-fadeIn">
-      <div className="max-w-4xl mx-auto mb-6">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-zinc-300 font-medium text-sm rounded-lg transition-all shadow-md group active:scale-95"
-        >
-          <span className="inline-block transition-transform group-hover:-translate-x-1">←</span>
-          動画一覧に戻る
-        </Link>
-      </div>
-
+    <div className="animate-fadeIn space-y-10">
       <VideoPlayer url={videoUrl} title={title} />
+
+      <section className="border-t border-zinc-900 pt-8">
+        <MediaLibrary activePath={relativePath} />
+      </section>
     </div>
   );
 }

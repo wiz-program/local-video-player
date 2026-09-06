@@ -7,6 +7,7 @@ interface FolderAccordionProps {
   depth?: number;
   expandedFolders: Set<string>;
   onToggle: (fullPath: string) => void;
+  activePath?: string;
 }
 
 export function FolderAccordion({
@@ -14,6 +15,7 @@ export function FolderAccordion({
   depth = 0,
   expandedFolders,
   onToggle,
+  activePath,
 }: FolderAccordionProps) {
   const isExpanded = expandedFolders.has(node.fullPath);
   const itemCount = countFiles(node);
@@ -69,22 +71,45 @@ export function FolderAccordion({
               <ul className={`divide-y divide-zinc-900/60 ${isNested ? "rounded-md overflow-hidden" : ""}`}>
                 {node.files.map((file) => {
                   const relativePath = buildVideoPath(node.fullPath, file);
+                  const isActive = activePath === relativePath;
 
                   return (
-                    <li key={file} className="transition-colors hover:bg-zinc-900/30">
+                    <li
+                      key={file}
+                      className={`transition-colors ${
+                        isActive ? "bg-red-500/10" : "hover:bg-zinc-900/30"
+                      }`}
+                    >
                       <Link
                         to={`/watch/${encodeURIComponent(relativePath)}`}
-                        className="w-full text-left py-3.5 pr-6 text-zinc-300 hover:text-red-400 font-medium text-sm flex items-center justify-between group"
+                        aria-current={isActive ? "page" : undefined}
+                        className={`w-full text-left py-3.5 pr-6 font-medium text-sm flex items-center justify-between group ${
+                          isActive
+                            ? "text-red-400"
+                            : "text-zinc-300 hover:text-red-400"
+                        }`}
                         style={{ paddingLeft: fileIndent }}
                       >
                         <div className="flex items-center gap-3 truncate mr-4">
-                          <span className="text-zinc-600 group-hover:text-red-500 transition-colors">
+                          <span
+                            className={`transition-colors ${
+                              isActive
+                                ? "text-red-500"
+                                : "text-zinc-600 group-hover:text-red-500"
+                            }`}
+                          >
                             ▶
                           </span>
                           <span className="truncate">{file}</span>
                         </div>
-                        <span className="text-xs text-zinc-600 group-hover:text-zinc-400 font-mono shrink-0 transition-colors border border-transparent group-hover:border-zinc-800 px-2 py-0.5 rounded">
-                          PLAY
+                        <span
+                          className={`text-xs font-mono shrink-0 transition-colors px-2 py-0.5 rounded border ${
+                            isActive
+                              ? "text-red-400 border-red-500/40"
+                              : "text-zinc-600 border-transparent group-hover:text-zinc-400 group-hover:border-zinc-800"
+                          }`}
+                        >
+                          {isActive ? "NOW" : "PLAY"}
                         </span>
                       </Link>
                     </li>
@@ -100,6 +125,7 @@ export function FolderAccordion({
                 depth={depth + 1}
                 expandedFolders={expandedFolders}
                 onToggle={onToggle}
+                activePath={activePath}
               />
             ))}
           </div>
